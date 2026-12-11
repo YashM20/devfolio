@@ -17,11 +17,8 @@ export function CertificationItem({
   certification: Certification;
 }) {
   return (
-    <a
-      className={cn("group/cert flex items-center pr-2", className)}
-      href={certification.credentialURL}
-      target="_blank"
-      rel="noopener"
+    <div
+      className={cn("group/cert relative flex items-center pr-2", className)}
     >
       {certification.issuerLogoURL ? (
         <Image
@@ -45,7 +42,20 @@ export function CertificationItem({
 
       <div className="flex-1 space-y-1 border-l border-dashed border-edge p-4 pr-2">
         <h3 className="leading-snug font-medium text-balance underline-offset-4 group-hover/cert:underline">
-          {certification.title}
+          {certification.credentialURL ? (
+            // Stretched link: the ::after overlay makes the whole row clickable
+            // while still allowing other links (e.g. the saved copy) inside it.
+            <a
+              href={certification.credentialURL}
+              target="_blank"
+              rel="noopener"
+              className="after:absolute after:inset-0"
+            >
+              {certification.title}
+            </a>
+          ) : (
+            certification.title
+          )}
         </h3>
 
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
@@ -70,6 +80,25 @@ export function CertificationItem({
               </time>
             </dd>
           </div>
+
+          {certification.localCopyURL && (
+            <>
+              <Separator
+                className="data-[orientation=vertical]:h-4"
+                orientation="vertical"
+              />
+
+              <a
+                href={certification.localCopyURL}
+                target="_blank"
+                rel="noopener"
+                className="relative z-10 underline-offset-4 transition-colors hover:text-foreground hover:underline"
+              >
+                Saved copy
+                <span className="sr-only"> of {certification.title}</span>
+              </a>
+            </>
+          )}
         </div>
       </div>
 
@@ -79,6 +108,6 @@ export function CertificationItem({
           aria-hidden
         />
       )}
-    </a>
+    </div>
   );
 }
