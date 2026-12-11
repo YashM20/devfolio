@@ -2,6 +2,16 @@ import type { Certification } from "../types/certifications";
 
 export const CERTIFICATIONS: Certification[] = [
   {
+    title: "Python Programming",
+    issuer: "Kaggle",
+    issuerIconName: "kaggle",
+    issueDate: "2026-12-11",
+    credentialID: "yashsecond/python",
+    credentialURL:
+      "https://www.kaggle.com/learn/certification/yashsecond/python",
+    localCopyURL: "/images/certifications/kaggle-python.png",
+  },
+  {
     title: "Claude Code in Action",
     issuer: "Anthropic",
     issuerIconName: "anthropic",
