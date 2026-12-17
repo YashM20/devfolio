@@ -9,6 +9,8 @@ export const CERTIFICATIONS: Certification[] = [
     credentialID: "11175597",
     credentialURL: "https://simpli-web.app.link/e/iYT38No5V8b",
     localCopyURL: "/images/certifications/simplilearn-advanced-python.pdf",
+    localCopyPreviewURL:
+      "/images/certifications/simplilearn-advanced-python.jpg",
   },
   {
     title: "Python Programming",
