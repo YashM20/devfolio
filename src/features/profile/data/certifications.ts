@@ -10,7 +10,7 @@ export const CERTIFICATIONS: Certification[] = [
     credentialURL: "https://simpli-web.app.link/e/iYT38No5V8b",
     localCopyURL: "/images/certifications/simplilearn-advanced-python.pdf",
     localCopyPreviewURL:
-      "/images/certifications/simplilearn-advanced-python.jpg",
+      "/images/certifications/simplilearn-advanced-python.webp",
   },
   {
     title: "Python Programming",
@@ -21,6 +21,18 @@ export const CERTIFICATIONS: Certification[] = [
     credentialURL:
       "https://www.kaggle.com/learn/certification/yashsecond/python",
     localCopyURL: "/images/certifications/kaggle-python.png",
+    localCopyPreviewURL: "/images/certifications/kaggle-python.webp",
+  },
+  {
+    title: "Introduction to LangGraph",
+    issuer: "LangChain Academy",
+    issuerIconName: "langchain",
+    issueDate: "2026-07-14",
+    credentialID: "v5egft23kp",
+    credentialURL: "https://academy.langchain.com/certificates/v5egft23kp",
+    localCopyURL: "/images/certifications/langchain-intro-to-langgraph.pdf",
+    localCopyPreviewURL:
+      "/images/certifications/langchain-intro-to-langgraph.webp",
   },
   {
     title: "Claude Code in Action",
@@ -29,6 +41,9 @@ export const CERTIFICATIONS: Certification[] = [
     issueDate: "2026-06-29",
     credentialID: "fczzvatnvfoa",
     credentialURL: "https://verify.skilljar.com/c/fczzvatnvfoa",
+    localCopyURL: "/images/certifications/anthropic-claude-code-in-action.pdf",
+    localCopyPreviewURL:
+      "/images/certifications/anthropic-claude-code-in-action.webp",
   },
   {
     title: "Building with the Claude API",
@@ -37,6 +52,8 @@ export const CERTIFICATIONS: Certification[] = [
     issueDate: "2026-06-29",
     credentialID: "gius4dsdrjxx",
     credentialURL: "https://verify.skilljar.com/c/gius4dsdrjxx",
+    localCopyURL: "/images/certifications/anthropic-claude-api.pdf",
+    localCopyPreviewURL: "/images/certifications/anthropic-claude-api.webp",
   },
   {
     title: "Introduction to Model Context Protocol",
@@ -45,6 +62,8 @@ export const CERTIFICATIONS: Certification[] = [
     issueDate: "2026-06-29",
     credentialID: "wxz25enfjvdm",
     credentialURL: "https://verify.skilljar.com/c/wxz25enfjvdm",
+    localCopyURL: "/images/certifications/anthropic-intro-to-mcp.pdf",
+    localCopyPreviewURL: "/images/certifications/anthropic-intro-to-mcp.webp",
   },
   {
     title: "Introduction to agent skills",
@@ -53,6 +72,9 @@ export const CERTIFICATIONS: Certification[] = [
     issueDate: "2026-06-02",
     credentialID: "4vkyoin64j5d",
     credentialURL: "https://verify.skilljar.com/c/4vkyoin64j5d",
+    localCopyURL: "/images/certifications/anthropic-intro-to-agent-skills.pdf",
+    localCopyPreviewURL:
+      "/images/certifications/anthropic-intro-to-agent-skills.webp",
   },
   {
     title: "Next.js App Router Fundamentals",
@@ -62,6 +84,10 @@ export const CERTIFICATIONS: Certification[] = [
     credentialID: "dashboard-app-49103-1758087486279",
     credentialURL:
       "https://nextjs.org/learn/certificate?course=dashboard-app&user=49103&certId=dashboard-app-49103-1758087486279",
+    localCopyURL:
+      "/images/certifications/vercel-nextjs-app-router-fundamentals.png",
+    localCopyPreviewURL:
+      "/images/certifications/vercel-nextjs-app-router-fundamentals.webp",
   },
   {
     title: "Next.js SEO Fundamentals",
@@ -71,6 +97,9 @@ export const CERTIFICATIONS: Certification[] = [
     credentialID: "seo-49103-1758088906695",
     credentialURL:
       "https://nextjs.org/learn/certificate?course=seo&user=49103&certId=seo-49103-1758088906695",
+    localCopyURL: "/images/certifications/vercel-nextjs-seo-fundamentals.png",
+    localCopyPreviewURL:
+      "/images/certifications/vercel-nextjs-seo-fundamentals.webp",
   },
   {
     title: "React Foundations for Next.js",
@@ -80,6 +109,8 @@ export const CERTIFICATIONS: Certification[] = [
     credentialID: "react-foundations-49103-1758087193786",
     credentialURL:
       "https://nextjs.org/learn/certificate?course=react-foundations&user=49103&certId=react-foundations-49103-1758087193786",
+    localCopyURL: "/images/certifications/vercel-react-foundations.png",
+    localCopyPreviewURL: "/images/certifications/vercel-react-foundations.webp",
   },
   // {
   //   title: "Certificate of Copyright Registration No. 0040/2025/QTG",
@@ -193,6 +224,8 @@ export const CERTIFICATIONS: Certification[] = [
     issueDate: "2022-04-01",
     credentialID: "x1XMVs0HrT",
     credentialURL: "https://moonshot.scaler.com/s/sl/x1XMVs0HrT",
+    localCopyURL: "/images/certifications/scaler-react-bootcamp.png",
+    localCopyPreviewURL: "/images/certifications/scaler-react-bootcamp.webp",
   },
   {
     title: "React Native - The Practical Guide [2022]",
@@ -231,6 +264,9 @@ export const CERTIFICATIONS: Certification[] = [
     credentialID: "6710515942310461440-pxUB",
     credentialURL:
       "https://www.linkedin.com/posts/activity-6710515942310461440-pxUB?utm_source=share&utm_medium=member_desktop&rcm=ACoAACie6SIB-A0ugfaMNsTMWORUqskzUkLbvKc",
+    localCopyURL: "/images/certifications/eduskills-cloud-riders-2020.jpg",
+    localCopyPreviewURL:
+      "/images/certifications/eduskills-cloud-riders-2020.webp",
   },
   {
     title: "Github & Azure - Code to Cloud Workshop",
@@ -240,6 +276,9 @@ export const CERTIFICATIONS: Certification[] = [
     credentialID: "6787768420470521856",
     credentialURL:
       "https://www.linkedin.com/posts/activity-6787768420470521856-oH15?utm_source=share&utm_medium=member_desktop&rcm=ACoAACie6SIB-A0ugfaMNsTMWORUqskzUkLbvKc",
+    localCopyURL: "/images/certifications/github-azure-code-to-cloud.jpg",
+    localCopyPreviewURL:
+      "/images/certifications/github-azure-code-to-cloud.webp",
   },
   {
     title: "Data science to Cyber Security using Python Programming",
