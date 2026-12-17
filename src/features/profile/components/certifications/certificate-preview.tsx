@@ -12,8 +12,10 @@ import {
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
+import { Button } from "@/components/ui/button";
+import { SimpleTooltip } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 // Strong ease-out for enter/exit, strong ease-in-out for the on-screen resize.
@@ -39,6 +41,7 @@ export function CertificatePreview({
 }: CertificatePreviewProps) {
   const [open, setOpen] = useState(false);
   const [maximized, setMaximized] = useState(false);
+  const windowRef = useRef<HTMLDivElement>(null);
 
   const onOpenChange = (next: boolean) => {
     setOpen(next);
@@ -72,8 +75,15 @@ export function CertificatePreview({
                 asChild
                 forceMount
                 aria-describedby={undefined}
+                onOpenAutoFocus={(e) => {
+                  // Focus the window itself, not the first toolbar button
+                  // (that would pop its tooltip as soon as the preview opens).
+                  e.preventDefault();
+                  windowRef.current?.focus();
+                }}
               >
                 <m.div
+                  ref={windowRef}
                   layout
                   className={cn(
                     "pointer-events-auto flex flex-col overflow-hidden border border-popover-border bg-background shadow-2xl outline-none",
@@ -102,7 +112,7 @@ export function CertificatePreview({
 
                   <m.div
                     layout="position"
-                    className="relative min-h-0 flex-1 bg-muted/40"
+                    className="relative min-h-0 flex-1 bg-[radial-gradient(var(--pattern-foreground)_1px,transparent_0)] bg-size-[10px_10px] bg-center [--pattern-foreground:var(--color-zinc-950)]/5 dark:[--pattern-foreground:var(--color-white)]/5"
                   >
                     <PreviewBody src={previewSrc ?? src} title={title} />
                   </m.div>
@@ -128,132 +138,66 @@ function TitleBar({
   const fileName = src.split("/").pop() ?? src;
   const address =
     typeof window === "undefined" ? src : `${window.location.host}${src}`;
+  const maximizeLabel = maximized ? "Exit full screen" : "Full screen";
 
   return (
     <m.div
       layout="position"
-      className="flex h-11 shrink-0 items-center gap-3 border-b border-edge bg-muted/50 px-3 select-none"
+      className="flex h-12 shrink-0 items-center gap-2 border-b border-edge px-3 select-none"
       onDoubleClick={(e) => {
-        // macOS: double-clicking the title bar zooms the window.
+        // Like a desktop window: double-clicking the bar toggles full screen.
         if ((e.target as HTMLElement).closest("button, a")) return;
         onToggleMaximize();
       }}
     >
-      <div className="group/lights flex items-center gap-2">
-        <DialogPrimitive.Close asChild>
-          <TrafficLight className="bg-[#ff5f57]" label="Close">
-            <XIcon />
-          </TrafficLight>
-        </DialogPrimitive.Close>
-        {/* Decorative: there is nothing to minimize to. */}
-        <span
-          aria-hidden
-          className="size-3 rounded-full bg-[#febc2e] ring-1 ring-black/10 ring-inset"
-        />
-        <TrafficLight
-          className="bg-[#28c840]"
-          label={maximized ? "Exit full screen" : "Full screen"}
-          onClick={onToggleMaximize}
-        >
-          {maximized ? <Minimize2Icon /> : <Maximize2Icon />}
-        </TrafficLight>
-      </div>
-
-      <div className="mx-auto flex h-7 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md border border-edge bg-background px-3 font-mono text-xs text-muted-foreground sm:max-w-md">
+      <div className="flex h-8 min-w-0 flex-1 items-center gap-1.5 rounded-md border border-edge px-2.5 font-mono text-xs text-muted-foreground">
         <LockIcon className="size-3 shrink-0" aria-hidden />
         <span className="truncate" title={address}>
           {address}
         </span>
       </div>
 
-      <div className="flex items-center gap-0.5">
-        <ToolbarButton
-          label="Download"
-          render={(className) => (
-            <a href={src} download={fileName} className={className}>
+      <div className="flex items-center gap-1.5">
+        <SimpleTooltip content="Download">
+          <Button variant="outline" size="icon" className="size-8" asChild>
+            <a href={src} download={fileName}>
               <DownloadIcon />
               <span className="sr-only">Download</span>
             </a>
-          )}
-        />
-        <ToolbarButton
-          label="Open in new tab"
-          render={(className) => (
-            <a href={src} target="_blank" rel="noopener" className={className}>
+          </Button>
+        </SimpleTooltip>
+
+        <SimpleTooltip content="Open in new tab">
+          <Button variant="outline" size="icon" className="size-8" asChild>
+            <a href={src} target="_blank" rel="noopener">
               <ArrowUpRightIcon />
               <span className="sr-only">Open in new tab</span>
             </a>
-          )}
-        />
-        <ToolbarButton
-          label={maximized ? "Exit full screen" : "Full screen"}
-          className="max-sm:hidden"
-          render={(className) => (
-            <button
-              type="button"
-              onClick={onToggleMaximize}
-              className={className}
-            >
-              {maximized ? <Minimize2Icon /> : <Maximize2Icon />}
-              <span className="sr-only">
-                {maximized ? "Exit full screen" : "Full screen"}
-              </span>
-            </button>
-          )}
-        />
-        <ToolbarButton
-          label="Close"
-          className="sm:hidden"
-          render={(className) => (
-            <DialogPrimitive.Close className={className}>
+          </Button>
+        </SimpleTooltip>
+
+        <SimpleTooltip content={maximizeLabel}>
+          <Button
+            variant="outline"
+            size="icon"
+            className="size-8"
+            onClick={onToggleMaximize}
+          >
+            {maximized ? <Minimize2Icon /> : <Maximize2Icon />}
+            <span className="sr-only">{maximizeLabel}</span>
+          </Button>
+        </SimpleTooltip>
+
+        <SimpleTooltip content="Close">
+          <DialogPrimitive.Close asChild>
+            <Button variant="outline" size="icon" className="size-8">
               <XIcon />
               <span className="sr-only">Close</span>
-            </DialogPrimitive.Close>
-          )}
-        />
+            </Button>
+          </DialogPrimitive.Close>
+        </SimpleTooltip>
       </div>
     </m.div>
-  );
-}
-
-function TrafficLight({
-  className,
-  label,
-  children,
-  ...props
-}: React.ComponentProps<"button"> & { label: string }) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      className={cn(
-        // 12px dot with a larger invisible hit area for touch.
-        "relative flex size-3 items-center justify-center rounded-full text-black/60 ring-1 ring-black/10 outline-none ring-inset after:absolute after:-inset-1.5 focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-2 [&_svg]:stroke-3 [&_svg]:opacity-0 group-hover/lights:[&_svg]:opacity-100 group-has-[:focus-visible]/lights:[&_svg]:opacity-100",
-        className
-      )}
-      {...props}
-    >
-      {children}
-    </button>
-  );
-}
-
-function ToolbarButton({
-  label,
-  className,
-  render,
-}: {
-  label: string;
-  className?: string;
-  render: (className: string) => React.ReactNode;
-}) {
-  return (
-    <span title={label} className={cn("flex", className)}>
-      {render(
-        "flex size-8 items-center justify-center rounded-md text-muted-foreground outline-none transition-[color,background-color] hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4"
-      )}
-    </span>
   );
 }
 
