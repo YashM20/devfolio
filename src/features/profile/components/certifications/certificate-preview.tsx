@@ -42,6 +42,19 @@ export function CertificatePreview({
   const [open, setOpen] = useState(false);
   const [maximized, setMaximized] = useState(false);
   const windowRef = useRef<HTMLDivElement>(null);
+  const preloaded = useRef(false);
+  const bodySrc = previewSrc ?? src;
+
+  // Start fetching and decoding the image as soon as the user shows intent
+  // (hover, focus, touch), so it's usually ready by the time the dialog opens.
+  const preload = () => {
+    if (preloaded.current || isPdf(bodySrc)) return;
+    preloaded.current = true;
+    const img = new window.Image();
+    img.decoding = "async";
+    img.src = bodySrc;
+    img.decode().catch(() => {});
+  };
 
   const onOpenChange = (next: boolean) => {
     setOpen(next);
@@ -50,7 +63,14 @@ export function CertificatePreview({
 
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
-      <DialogPrimitive.Trigger asChild>{children}</DialogPrimitive.Trigger>
+      <DialogPrimitive.Trigger
+        asChild
+        onPointerEnter={preload}
+        onFocus={preload}
+        onTouchStart={preload}
+      >
+        {children}
+      </DialogPrimitive.Trigger>
 
       <AnimatePresence>
         {open && (
@@ -114,7 +134,7 @@ export function CertificatePreview({
                     layout="position"
                     className="relative min-h-0 flex-1 bg-[radial-gradient(var(--pattern-foreground)_1px,transparent_0)] bg-size-[10px_10px] bg-center [--pattern-foreground:var(--color-zinc-950)]/5 dark:[--pattern-foreground:var(--color-white)]/5"
                   >
-                    <PreviewBody src={previewSrc ?? src} title={title} />
+                    <PreviewBody src={bodySrc} title={title} />
                   </m.div>
                 </m.div>
               </DialogPrimitive.Content>
@@ -201,8 +221,10 @@ function TitleBar({
   );
 }
 
+const isPdf = (src: string) => /\.pdf($|[?#])/i.test(src);
+
 function PreviewBody({ src, title }: { src: string; title: string }) {
-  if (/\.pdf($|[?#])/i.test(src)) {
+  if (isPdf(src)) {
     return (
       <object
         data={`${src}#toolbar=0&navpanes=0&view=FitH`}
@@ -245,11 +267,12 @@ function ImagePreview({ src, title }: { src: string; title: string }) {
           src={src}
           alt={`${title} certificate`}
           fill
-          // Serve the original file: a certificate viewer should stay sharp when
-          // maximized, and these are only fetched when someone opens the preview.
+          // Previews are pre-sized 2000px WebP files (~30-80 KB), so serve them
+          // as-is: no optimizer round trip, and the URL matches the hover preload.
           unoptimized
           // The dialog is already on screen when this mounts; lazy loading only delays it.
           loading="eager"
+          fetchPriority="high"
           onLoad={() => setLoaded(true)}
           className={cn(
             "object-contain transition-opacity duration-200 ease-out",

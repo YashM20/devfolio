@@ -54,6 +54,17 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Certificate copies rarely change; skip the revalidation round trip
+        // on repeat views and refresh quietly in the background.
+        source: "/images/certifications/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=2592000",
+          },
+        ],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
