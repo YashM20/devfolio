@@ -1,5 +1,5 @@
 import dayjs from "dayjs";
-import { ArrowUpRightIcon } from "lucide-react";
+import { ArrowUpRightIcon, EyeIcon } from "lucide-react";
 import Image from "next/image";
 import React from "react";
 
@@ -8,6 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
 import type { Certification } from "../../types/certifications";
+import { CertificatePreview } from "./certificate-preview";
 
 export function CertificationItem({
   className,
@@ -44,7 +45,7 @@ export function CertificationItem({
         <h3 className="leading-snug font-medium text-balance underline-offset-4 group-hover/cert:underline">
           {certification.credentialURL ? (
             // Stretched link: the ::after overlay makes the whole row clickable
-            // while still allowing other links (e.g. the saved copy) inside it.
+            // while still allowing other links (e.g. the certificate preview button) inside it.
             <a
               href={certification.credentialURL}
               target="_blank"
@@ -88,15 +89,21 @@ export function CertificationItem({
                 orientation="vertical"
               />
 
-              <a
-                href={certification.localCopyURL}
-                target="_blank"
-                rel="noopener"
-                className="relative z-10 underline-offset-4 transition-colors hover:text-foreground hover:underline"
+              <CertificatePreview
+                src={certification.localCopyURL}
+                previewSrc={certification.localCopyPreviewURL}
+                title={certification.title}
+                issuer={certification.issuer}
               >
-                Saved copy
-                <span className="sr-only"> of {certification.title}</span>
-              </a>
+                <button
+                  type="button"
+                  className="relative z-10 inline-flex cursor-pointer items-center gap-1 rounded-sm underline-offset-4 transition-colors outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <EyeIcon className="size-3.5" aria-hidden />
+                  View certificate
+                  <span className="sr-only"> for {certification.title}</span>
+                </button>
+              </CertificatePreview>
             </>
           )}
         </div>
