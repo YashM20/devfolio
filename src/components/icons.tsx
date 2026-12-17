@@ -175,6 +175,21 @@ export const Icons = {
       <polyline points="16 7 21 12 16 17" />
     </svg>
   ),
+  simplilearn: (props: IconProps) => (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      {...props}
+    >
+      <line x1="6" y1="4" x2="6" y2="14" />
+      <line x1="12" y1="11" x2="12" y2="20" />
+      <line x1="12" y1="6.5" x2="12" y2="6.5" />
+      <line x1="18" y1="4" x2="18" y2="14" />
+    </svg>
+  ),
   creart: (props: IconProps) => (
     <svg
       viewBox="0 0 24 24"

@@ -2,6 +2,15 @@ import type { Certification } from "../types/certifications";
 
 export const CERTIFICATIONS: Certification[] = [
   {
+    title: "Advanced Python",
+    issuer: "Simplilearn",
+    issuerIconName: "simplilearn",
+    issueDate: "2026-12-17",
+    credentialID: "11175597",
+    credentialURL: "https://simpli-web.app.link/e/iYT38No5V8b",
+    localCopyURL: "/images/certifications/simplilearn-advanced-python.pdf",
+  },
+  {
     title: "Python Programming",
     issuer: "Kaggle",
     issuerIconName: "kaggle",
